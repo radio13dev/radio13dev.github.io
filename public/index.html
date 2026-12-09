@@ -22,7 +22,22 @@
 </head>
 
 <body>
-    <div class="animated-bg full-page"></div>
+    <svg class="animated-bg full-page" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="animated-bg-checker" patternUnits="userSpaceOnUse" width="800" height="800">
+                <rect width="800" height="800" fill="#a372f8" />
+                <path d="M0 0h400v400H0zM400 400h400v400H400z" fill="#efa4ef" />
+                <animateTransform
+                    attributeName="patternTransform"
+                    type="translate"
+                    from="0 0"
+                    to="800 -800"
+                    dur="180s"
+                    repeatCount="indefinite" />
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#animated-bg-checker)" />
+    </svg>
 
     <div class="layout-wrapper">
         
@@ -38,7 +53,7 @@
             <div class="logo-area">
                 <!-- Replace with your actual logo asset -->
                 <img src="/resources/images/radio13logo.png" alt="RADIO 13" class="logo">
-                <div class="logo-text">RADIO 13</div>
+                <div class="logo-text">RADIO 13<br>GAMES</div>
             </div>
 
             <nav class="main-nav">
