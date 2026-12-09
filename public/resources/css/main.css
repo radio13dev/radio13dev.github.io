@@ -74,23 +74,39 @@ a.info:visited {
     display: flex;
     justify-content: center;
     align-items: flex-end;
+    container-type: inline-size;
+}
+.logo-lockup {
+    --logo-size: clamp(10vh, 30cqw, 20vh);
+    --logo-font-size: clamp(4vh, 12cqw, 8vh);
+    display: flex;
+    height: var(--logo-size);
 }
 .logo-text {
     background-color: #522f5b;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--logo-size);
     color: #ed4899;
-    font-size: max(6vh, 3rem);
+    font-size: var(--logo-font-size);
     font-weight: 700;
+    line-height: 1.25;
     padding-right: 2%;
-    padding-bottom: 2%;
     white-space: nowrap;
+}
+.logo-text-primary {
+    color: #ed4899;
+}
+.logo-text-secondary {
+    color: #82CFCD;
 }
 
 .logo {
-    width: 30%;
-    min-width: 10vh;
-    max-width: 20vh;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    flex: none;
+    object-fit: contain;
     height: auto;
     display: block;
 }
@@ -217,6 +233,7 @@ a.info:visited {
 /* 1. When ANY content radio is checked, slide the panel in */
 #nav-about:checked ~ .content-slider,
 #nav-games:checked ~ .content-slider,
+#nav-press-kit:checked ~ .content-slider,
 #nav-contact:checked ~ .content-slider {
     transform: translateX(0);
 }
@@ -224,6 +241,7 @@ a.info:visited {
 /* 2. Change the background of the selected Nav button */
 #nav-about:checked ~ .sidebar .main-nav label[for="nav-about"],
 #nav-games:checked ~ .sidebar .main-nav label[for="nav-games"],
+#nav-press-kit:checked ~ .sidebar .main-nav label[for="nav-press-kit"],
 #nav-contact:checked ~ .sidebar .main-nav label[for="nav-contact"] {
     background-color: #4a3652;
 }
@@ -231,6 +249,7 @@ a.info:visited {
 /* 3. Show the corresponding content panel inside the slider */
 #nav-about:checked ~ .content-slider .panel-about,
 #nav-games:checked ~ .content-slider .panel-games,
+#nav-press-kit:checked ~ .content-slider .panel-press-kit,
 #nav-contact:checked ~ .content-slider .panel-contact {
     display: block;
 }
